@@ -9,7 +9,7 @@ builds it from these sources:
 |---|---|---|
 | coast and land heights, 30 m | [Copernicus GLO-30 DEM](https://registry.opendata.aws/copernicus-dem/) and its water mask | free with attribution: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved |
 | depths, about 90 m | NOAA NCEI [British Columbia 3 arc-second DEM](https://www.ncei.noaa.gov/products/coastal-elevation-models) | public domain; "not to be used for navigation" |
-| lights, lit buoys and fog signals | Canadian Coast Guard, [List of Lights, Buoys and Fog Signals, Pacific Coast 2026](https://www.notmar.gc.ca/publications/list-lights/pac/pacvolumee.pdf) | Crown copyright; positions and characteristics are used here. **Check the terms before making this repo public** |
+| lights, lit buoys and fog signals | Canadian Coast Guard, [List of Lights, Buoys and Fog Signals, Pacific Coast 2026](https://www.notmar.gc.ca/publications/list-lights/pac/pacvolumee.pdf) | Crown copyright; positions and characteristics are used here |
 | tidal streams, hourly | UBC [SalishSeaCast](https://salishsea.eos.ubc.ca/erddap/), surface currents for 2024-06-05 | Apache 2.0; cite Soontiens et al. (2016) and Soontiens & Allen (2017) |
 | magnetic variation | World Magnetic Model 2025: 15.3° E | public domain |
 
