@@ -97,7 +97,7 @@ or slower than the table, as real boats are. To add another boat, add it to oned
 | squall | 76% / 58% | 84% / 82% | 78 m / 73 m |
 | fog | 82% / 72% | 82% / 72% | 64 m / 84 m |
 
-Random actions never arrive. Dead reckoning is typically 70 to 150 m out.
+Random actions almost never arrive. Dead reckoning is typically 70 to 150 m out.
 
 - `dead_reckoner` plots a course and runs it on compass, throttle and stopwatch. It never looks out.
 - `pilot` also takes bearings of charted marks and corrects its position, the stream, its compass and its speed (a Kalman filter).
@@ -105,11 +105,28 @@ Random actions never arrive. Dead reckoning is typically 70 to 150 m out.
 Looking out is what gets you there. When little can be seen, the pilot is hardly better than dead reckoning; slowing
 down, or feeling along a shore, is left for something smarter. Both use `sightings`: **nothing here has been solved from pixels yet.**
 
-`examples/train_ppo.py` trains a recurrent PPO policy. It has only been run for a few thousand steps, to check that it
-works; no trained result is claimed.
+### For RL
+
+Trained for up to 50 minutes with recurrent PPO, from sightings, in random weather; 400 test passages for each number:
+
+| navigator | random passages in Active Pass | anywhere in the Gulf Islands |
+|---|---:|---:|
+| RL from the raw instruments | not run | 7% |
+| dead reckoning | 45% | 73% |
+| RL that keeps its own plot | 95% | 88%, 92% (two seeds) |
+| pilot | 97% | 96% |
+| RL that is told its position (a cheat) | 98% | 98% |
+
+Handling the boat is easy; knowing where you are is the hard part. The agent that keeps a plot had help in training: it was
+taught to correct its plot from the true position. In testing it uses the observation only. [docs/rl.md](docs/rl.md) has
+the details and the limits; `examples/train_rl.py` is the program.
+
+`examples/train_ppo.py` is a shorter starting point with stable-baselines3, and can use pixels. It has only been run for a few
+thousand steps, to check that it works.
 
 ## More
 
+- [docs/rl.md](docs/rl.md): the first trained agents, and what they found hard
 - [docs/data.md](docs/data.md): where the islands come from, and what is approximate
 - [AGENTS.md](AGENTS.md): how the code is laid out, for people and coding agents
 - Every setting is described in `pelorus/env.py`
