@@ -87,14 +87,14 @@ or slower than the table, as real boats are. To add another boat, add it to oned
 
 ## How hard is it?
 
-`examples/benchmark.py`, 50 passages for each number:
+`examples/benchmark.py`, 50 passages for each number, in seastate 0.2.0's weather:
 
 | weather | dead reckoning arrives, Gulf / procedural | pilot arrives, Gulf / procedural | pilot's plotting error |
 |---|---:|---:|---:|
 | clear | 82% / 78% | 100% / 100% | 18 m / 16 m |
-| random | 72% / 54% | 98% / 94% | 24 m / 23 m |
+| random | 72% / 54% | 100% / 98% | 25 m / 24 m |
 | night | 86% / 78% | 92% / 100% | 38 m / 27 m |
-| squall | 76% / 58% | 84% / 82% | 78 m / 73 m |
+| squall | 76% / 58% | 84% / 86% | 78 m / 59 m |
 | fog | 82% / 72% | 82% / 72% | 64 m / 84 m |
 
 Random actions almost never arrive. Dead reckoning is typically 70 to 150 m out.
@@ -107,14 +107,15 @@ down, or feeling along a shore, is left for something smarter. Both use `sightin
 
 ### For RL
 
-Trained for up to 50 minutes with recurrent PPO, from sightings, in random weather; 400 test passages for each number:
+Trained for up to 50 minutes with recurrent PPO, from sightings, in random weather; 400 test passages for each number.
+The agents were trained in seastate 0.1.1's weather and tested in 0.2.0's:
 
 | navigator | random passages in Active Pass | anywhere in the Gulf Islands |
 |---|---:|---:|
-| RL from the raw instruments | not run | 7% |
+| RL from the raw instruments | not run | 5% |
 | dead reckoning | 45% | 73% |
-| RL that keeps its own plot | 95% | 88%, 92% (two seeds) |
-| pilot | 97% | 96% |
+| RL that keeps its own plot | 96% | 91%, 92% (two seeds) |
+| pilot | 98% | 96% |
 | RL that is told its position (a cheat) | 98% | 98% |
 
 Handling the boat is easy; knowing where you are is the hard part. The agent that keeps a plot had help in training: it was
