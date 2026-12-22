@@ -29,6 +29,7 @@ what is approximate).
 | `view.py` | what can be seen: the picture, the sightings, how far a light carries |
 | `chart.py`, `bridge.py` | the chart; the display for people |
 | `navigators.py` | baselines: dead reckoning, and a pilot with a Kalman filter |
+| `../examples/train_rl.py` | the trained agents behind `docs/rl.md` |
 
 Axes are x east, y north, metres. seastate's angles (wind, waves, current) are counter-clockwise from east;
 headings and bearings are clockwise from true north. Wind is "from"; waves and current are "towards".
@@ -43,3 +44,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -e '.[dev,play]'
 
 After a change to the boat, the weather or the sightings, run the benchmark: the pilot should still arrive nearly
 always, and dead reckoning should still do worse. If they tie, looking out has stopped mattering.
+
+The trained agents in `docs/rl.md` belong to the world as it was when they were trained. If you change the boat, the weather or
+the sightings, train again or say that the table is out of date. In `examples/train_rl.py` the truth may reach the critic, the
+target for the plot, the score and the `gps` agent, and nothing else.
