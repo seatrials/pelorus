@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pelorus"
+version = "0.1.0"
+description = "Reinforcement learning environment for coastal navigation by eye: a stopwatch, a compass and a chart, no GPS"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy", "gymnasium>=1.0", "pillow",
+    # the boats; pinned, so a change of boat is a change here
+    "onedesign @ git+https://github.com/seatrials/onedesign@f154fcf608d66add89c991150df48a7772defb3e",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+play = ["pygame"]
+rl = ["torch", "stable-baselines3>=2.3", "sb3-contrib>=2.3"]
+
+[tool.setuptools.packages.find]
+include = ["pelorus*"]
+
+[tool.setuptools.package-data]
+pelorus = ["data/*.npz", "sailrl_world/SOURCE.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

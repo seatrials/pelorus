@@ -1,0 +1,11 @@
+{
+  "repo": "seatrials/sailrl",
+  "commit": "d317ed1055fcc40525e87ccc3c3681ea93cde743",
+  "sha256": {
+    "weather.py": "10ac958b6a71a03267eeba960836aa168c61d6ca0bc3ca590daa615966e188ad",
+    "wind.py": "a5ac17862655a33e6c35069089b11e0d083114656ac847224f8f77c74ee3ade3",
+    "cfd_wind.py": "6831704bd7bbca2a731baa88531eb040a4c45c755d20d897f753bf88aadb503e",
+    "waves.py": "89f6f0d548ac5bad2e41bf559c116e7dbb52d70401d074ed5919cd87daf4aa0e",
+    "current.py": "c2e2518983176301c894f41d04b2326bf5e146c15b010b74ac925642db0a0199"
+  }
+}
