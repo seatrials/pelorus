@@ -9,9 +9,9 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from seastate.current import CurrentModel
 
 from .marks import Mark, look_of
-from .sailrl_world.current import CurrentModel
 
 PLACES = {                              # chart centres, latitude and longitude
     "active_pass": (48.872, -123.310), "porlier_pass": (49.005, -123.580), "trincomali": (48.925, -123.470),
@@ -64,7 +64,7 @@ def marks_in(x0, y0, size, limit, rng):
 
 
 class TidalStream(CurrentModel):
-    """A day of modelled surface streams (SalishSeaCast), from a random hour. A sailrl `CurrentModel`."""
+    """A day of modelled surface streams (SalishSeaCast), from a random hour. A seastate `CurrentModel`."""
 
     def __init__(self, x0, y0, scale=1.0, hour=None):
         super().__init__()

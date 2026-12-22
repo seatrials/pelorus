@@ -64,9 +64,8 @@ there, in proportion; grounding or leaving the chart costs 10, and time costs a 
 
 ## The weather
 
-The weather is [sailrl](https://github.com/seatrials/sailrl)'s, so a squall here is a squall there. The wind, wave, current and
-weather modules are exact copies (a test checks), driven the way sailrl's race simulator drives them. Use `weather="random"`, any
-sailrl preset, or your own `Conditions`.
+The weather is [seastate](https://github.com/seatrials/seastate)'s, which [sailrl](https://github.com/seatrials/sailrl) also uses, so
+a squall here is a squall there. Use `weather="random"`, a preset, or your own `Conditions`.
 
 ![Active Pass on eight different days](docs/days.png)
 
@@ -92,11 +91,11 @@ or slower than the table, as real boats are. To add another boat, add it to oned
 
 | weather | dead reckoning arrives, Gulf / procedural | pilot arrives, Gulf / procedural | pilot's plotting error |
 |---|---:|---:|---:|
-| clear | 82% / 64% | 100% / 100% | 19 m / 17 m |
-| random | 68% / 56% | 96% / 94% | 29 m / 25 m |
-| night | 86% / 66% | 90% / 98% | 35 m / 28 m |
-| squall | 76% / 54% | 80% / 70% | 80 m / 52 m |
-| fog | 82% / 56% | 84% / 60% | 65 m / 104 m |
+| clear | 82% / 78% | 100% / 100% | 18 m / 16 m |
+| random | 72% / 54% | 98% / 94% | 24 m / 23 m |
+| night | 86% / 78% | 92% / 100% | 38 m / 27 m |
+| squall | 76% / 58% | 84% / 82% | 78 m / 73 m |
+| fog | 82% / 72% | 82% / 72% | 64 m / 84 m |
 
 Random actions never arrive. Dead reckoning is typically 70 to 150 m out.
 

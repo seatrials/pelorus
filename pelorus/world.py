@@ -1,6 +1,6 @@
 """The place: a chart's worth of the real Gulf Islands, or islands drawn afresh from a seed.
 
-x = east, y = north, metres from the south-west corner of the chart (sailrl's axes). Bearings and
+x = east, y = north, metres from the south-west corner of the chart (seastate's axes). Bearings and
 headings are a navigator's: clockwise from true north, in radians. Heights are metres above mean sea
 level, negative below it. The water level does not change with the tide; the streams do.
 """
