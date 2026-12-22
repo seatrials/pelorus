@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 dependencies = [
     "numpy", "gymnasium>=1.0", "pillow",
     # the weather, shared with sailrl; pinned, so a change of weather is a change here
-    "seastate @ git+https://github.com/seatrials/seastate@ec65064a7c7ce41b3ff1f9bd53629e2a09e77d85",
+    "seastate @ git+https://github.com/seatrials/seastate@92aed91756eb08fc286ef5941f75877f954607fd",
     # the boats; pinned, so a change of boat is a change here
     "onedesign @ git+https://github.com/seatrials/onedesign@f154fcf608d66add89c991150df48a7772defb3e",
 ]
