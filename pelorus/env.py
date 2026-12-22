@@ -48,10 +48,10 @@ class PelorusEnv(gym.Env):
     The place: `area="gulf_islands"` (real charts, `place=` for one of `gulf.PLACES`) or `"procedural"`
     (new islands every episode). More in `world=dict(...)`, see `world.make_world`.
 
-    The day: `weather` is `"random"` or any sailrl preset (clear, morning, golden, dusk, night, hazy,
+    The day: `weather` is `"random"` or any seastate preset (clear, morning, golden, dusk, night, hazy,
     overcast, fog, rain, squall) or `Conditions`; `wind_speed` (m/s) and `wind_from` (true bearing,
     degrees) fix the wind. `current` is "auto" (the modelled tidal stream, or a drawn one for procedural
-    charts), None, or any sailrl current; `current_scale` multiplies the modelled stream.
+    charts), None, or any seastate current; `current_scale` multiplies the modelled stream.
 
     The boat: `boat` is the id of any powered boat in onedesign.
 
@@ -81,7 +81,7 @@ class PelorusEnv(gym.Env):
         self.view_size, self.fov, self.chart_px = tuple(view_size), float(np.radians(fov_deg)), chart_px
         self.dt, self.max_time = float(dt), float(max_time)
         self.current, self.current_scale = current, current_scale
-        wind_dir = None if wind_from is None else np.radians(90 - wind_from)        # sailrl's angles
+        wind_dir = None if wind_from is None else np.radians(90 - wind_from)        # seastate's angles
         self.weather = Weather(weather, wind_speed, wind_dir, None, weather_drift)
         self.model = particulars(boat)
         self.speed_error, self.deviation = speed_error, np.radians(deviation_deg)

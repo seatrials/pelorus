@@ -2,12 +2,12 @@
 
 import numpy as np
 import pytest
+from seastate import PRESETS, Day
+from seastate.wind import AnalyticalWind
 
 from pelorus import PelorusEnv, view
 from pelorus.boat import Boat, particulars
 from pelorus.gulf import PLACES
-from pelorus.sailrl_world.weather import PRESETS, sample_conditions
-from pelorus.sailrl_world.wind import AnalyticalWind
 from pelorus.weather import BoatWind, Weather
 from pelorus.world import make_world
 
@@ -28,13 +28,26 @@ def test_presets_are_sailrls(place, name):
     assert day(place, name).conditions == PRESETS[name]
 
 
-def test_random_days_are_drawn_as_sailrl_draws_them(place):
-    import copy
-    w = Weather("random", wind_speed=9.0)
-    rng = np.random.default_rng(5)
-    wrng = np.random.default_rng([int(copy.deepcopy(rng).integers(2**62)), 0xC10D])     # RaceSim's own recipe
-    w.reset(rng, place[0], *place[1].start)
-    assert w.conditions == sample_conditions(wrng, wind_speed=9.0)
+def test_random_days_are_the_shared_ones(place):
+    """The same seed and wind give the sky and sea that seastate gives, as in sailrl."""
+    ours, shared = Weather("random", wind_speed=9.0), Day(BoatWind(9.0, center=place[1].start), weather="random")
+    for seed in range(5):
+        ours.reset(np.random.default_rng(seed), place[0], *place[1].start)
+        shared.reset(np.random.default_rng(seed))
+        assert ours.conditions == shared.conditions
+        assert ours.waves.fetch == shared.waves.fetch
+        assert np.array_equal(ours.waves.components.amplitude, shared.waves.components.amplitude)
+
+
+def test_every_passage_starts_from_the_weather_asked_for(place):
+    w = Weather("overcast")
+    for seed in range(3):
+        w.reset(np.random.default_rng(seed), place[0], *place[1].start)
+        assert w.conditions == PRESETS["overcast"]
+        for _ in range(100):
+            w.advance(1.0)
+            w.step(1.0, *place[1].start)
+        assert w.conditions != PRESETS["overcast"]
 
 
 def test_night_stays_night(place):
@@ -45,7 +58,7 @@ def test_night_stays_night(place):
 
 
 def test_wind_from_any_side_and_puffs_keep_up(place):
-    w = day(place, "clear", wind_speed=8.0, wind_from=0.0)              # sailrl angle: from the east
+    w = day(place, "clear", wind_speed=8.0, wind_from=0.0)              # seastate angle: from the east
     u, v = np.mean([w.wind_at(x, 0.0) for x in range(0, 3000, 50)], axis=0)
     assert u < -6 and abs(v) < 3
     for k in range(200):

@@ -1,7 +1,7 @@
 """What the eye sees: a view out of the wheelhouse, and the same thing as a list of sightings.
 
 The picture is a cylinder: columns are evenly spaced in bearing, so a column is a relative bearing
-wherever it falls in the frame. Light, haze, clouds, water and rain come from sailrl's palette
+wherever it falls in the frame. Light, haze, clouds, water and rain come from seastate's palette
 (`Conditions.palette`), so a day looks as it does from a sailrl cockpit. The Earth is round (with
 standard refraction), so far shores and low lights dip below the horizon as they should.
 """
@@ -9,10 +9,10 @@ standard refraction), so far shores and low lights dip below the horizon as they
 import math
 
 import numpy as np
+from seastate.waves import whitecap_intensity
+from seastate.weather import KOSCHMIEDER, add_rain, cloud_alpha_shade, cloud_coords, rain_slant, sample_clouds
 
 from .marks import LIGHTS, NMI
-from .sailrl_world.waves import whitecap_intensity
-from .sailrl_world.weather import KOSCHMIEDER, add_rain, cloud_alpha_shade, cloud_coords, rain_slant, sample_clouds
 
 R_EARTH = 6.371e6 * 7 / 6               # with standard refraction
 ACUITY = 3e-3                           # rad, smallest height at which a mark can be told from another
@@ -48,7 +48,7 @@ def _terrain_rays(world, x, y, azimuth, eye):
 
 def light_carries(d, nominal, visibility):
     """Allard's law: whether a light of `nominal` range (nautical miles, defined for a 10-mile
-    visibility at 5 % contrast) can be seen at d metres in this visibility (sailrl's, 2 %)."""
+    visibility at 5 % contrast) can be seen at d metres in this visibility (seastate's, 2 %)."""
     r = np.maximum(nominal, 1e-3) * NMI
     return 2 * np.log(r / d) + 3.0 * r / (10 * NMI) - KOSCHMIEDER * d / visibility > 0
 
@@ -168,7 +168,7 @@ def _water(sea_d, wet, x, y, dx, dy, eye, weather, pal, haze, extinction, t):
     rr, cc = np.arange(r.min(), sea_d.shape[0]), np.arange(0, sea_d.shape[1], 4)
     D = np.where(np.isfinite(sea_d[np.ix_(rr, cc)]), sea_d[np.ix_(rr, cc)], 5000.0)
     speed = np.hypot(*weather.wind_at(x + D * dx[cc], y + D * dy[cc]))[r - r.min(), c // 4]
-    rough = np.clip((speed - 2.0) / 7.0, 0, 1) ** 0.7                   # sailrl's scale
+    rough = np.clip((speed - 2.0) / 7.0, 0, 1) ** 0.7                   # seastate's scale
     colour = pal["water_calm"] + (pal["water_rough"] - pal["water_calm"]) * rough[:, None]
     near = np.nonzero(d < 120)[0]
     if len(near):

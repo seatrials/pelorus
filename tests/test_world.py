@@ -1,11 +1,6 @@
-import hashlib
-import json
-from pathlib import Path
-
 import numpy as np
 import pytest
 
-import pelorus.sailrl_world as vendored
 from pelorus import gulf
 from pelorus.marks import Mark, look_of, rhythm
 from pelorus.routing import distance_field, fill
@@ -85,9 +80,3 @@ def test_routes_go_round():
     assert dist[8, 0] > 150 and not np.isfinite(dist[5, 4])
     full, via = fill(dist, parent, 10.0)
     assert np.isfinite(full).all() and (via >= 0).all()
-
-
-def test_sailrl_modules_are_untouched():
-    here = Path(vendored.__file__).parent
-    for name, sha in json.loads((here / "SOURCE.json").read_text())["sha256"].items():
-        assert hashlib.sha256((here / name).read_bytes()).hexdigest() == sha, f"{name}: change sailrl, then sync"
