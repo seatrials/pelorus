@@ -45,6 +45,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -e '.[dev,play]'
 After a change to the boat, the weather or the sightings, run the benchmark: the pilot should still arrive nearly
 always, and dead reckoning should still do worse. If they tie, looking out has stopped mattering.
 
-The trained agents in `docs/rl.md` belong to the world as it was when they were trained. If you change the boat, the weather or
-the sightings, train again or say that the table is out of date. In `examples/train_rl.py` the truth may reach the critic, the
-target for the plot, the score and the `gps` agent, and nothing else.
+The trained agents in `docs/rl.md` belong to the world as it was when they were trained. If you change the boat, the
+weather or the sightings, score them again or train new ones, and name the seastate version; otherwise say that the
+tables are out of date. In `examples/train_rl.py` the truth may reach the critic, the target for the plot, the score
+and the `gps` agent, and nothing else.
